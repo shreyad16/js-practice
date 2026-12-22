@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>getElementId</title>
+</head>
+<body>
+    <input type="radio" name="semester" value="III">Semester III<br>
+    <input type="radio" name="semester" value="IV">Semester IV<br>  
+    <button onclick="showSemester()">Show Semester</button>
+    <p id="output"></p>
+
+<script>
+    function showSemester()
+    {
+        let semester = document.getElementsByTagName("input");
+        let selectedSemester = "Not selected";
+        
+        for (let i = 0; i < semester.length; i++) 
+        {
+            if (semester[i].checked) 
+            {
+                selectedSemester = semester[i].value;
+                break;
+            }
+        } 
+        document.getElementById("output").textContent = "Selected Semester: " + selectedSemester;
+    }
+</script>
+</body>
+</html>

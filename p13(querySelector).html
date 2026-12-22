@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>querySelector</title>
+</head>
+<body>
+    <h1 id="title">Modern DOM Selection</h1>
+    <p class="course">HTML</p>
+    <p class="course">CSS</p>
+    <p class="course">JavaScript</p>
+    <button onclick="changeCourses()">Change</button>
+
+    <script>
+        function changeCourses()
+        {
+            document.querySelector("#title").style.color = "lavender";
+            let courses = document.querySelectorAll(".course");
+            courses.forEach(function(course) {
+                
+                course.style.color = "maroon";
+            });
+        }
+    </script>
+</body>
+</html>

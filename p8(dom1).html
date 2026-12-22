@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>getElementById</title>
+</head>
+<body>
+    <h1 id="title">Web Technology</h1>
+    <button onclick="changeTitle()">Change Title</button>
+
+<script>
+    function changeTitle()
+    {
+        let heading = document.getElementById("title");
+        heading.textContent="JavaScript and DOM";
+    }
+</script>
+</body>
+</html>

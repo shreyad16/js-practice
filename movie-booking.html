@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h1>MovieBook</h1>
+        <ul>
+            <li><a href="#movies">Movies</a></li>
+            <li><a href="#seats">Seats</a></li>
+            <li><a href="#summary">Booking Summary</a></li>
+        </ul>
+    </nav>
+
+    <section id="movies">
+        <h2>Now Showing</h2>
+
+        <div class="movie-container">
+            <div class="movie-card">
+                <div class="movie-poster">🎬</div>
+                <h3>Avengers: Endgame</h3>
+                <p>Genre: Action</p>
+                <p>Duration: 3h 2min</p>
+                <p>Price: ₹200</p>
+                <button onclick="selectMovie('Avengers: Endgame', 200)">
+                    Select Movie
+                </button>
+            </div>
+
+            <div class="movie-card">
+                <div class="movie-poster">🎥</div>
+                <h3>Inception</h3>
+                <p>Genre: Sci-Fi</p>
+                <p>Duration: 2h 28min</p>
+                <p>Price: ₹180</p>
+                <button onclick="selectMovie('Inception', 180)">
+                    Select Movie
+                </button>
+            </div>
+
+            <div class="movie-card">
+                <div class="movie-poster">🍿</div>
+                <h3>Interstellar</h3>
+                <p>Genre: Sci-Fi</p>
+                <p>Duration: 2h 49min</p>
+                <p>Price: ₹220</p>
+                <button onclick="selectMovie('Interstellar', 220)">
+                    Select Movie
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="selected-movie">
+        <h2>Selected Movie</h2>
+        <p id="selectedMovie">Please select a movie</p>
+        <p>Ticket Price: ₹<span id="ticketPrice">0</span></p>
+    </section>
+
+    <section id="seats">
+        <h2>Select Your Seats</h2>
+
+        <div class="screen">SCREEN</div>
+
+        <div class="seat-container">
+            <button class="seat" onclick="selectSeat('A1')">A1</button>
+            <button class="seat" onclick="selectSeat('A2')">A2</button>
+            <button class="seat" onclick="selectSeat('A3')">A3</button>
+            <button class="seat" onclick="selectSeat('A4')">A4</button>
+
+            <button class="seat" onclick="selectSeat('B1')">B1</button>
+            <button class="seat" onclick="selectSeat('B2')">B2</button>
+            <button class="seat" onclick="selectSeat('B3')">B3</button>
+            <button class="seat" onclick="selectSeat('B4')">B4</button>
+
+            <button class="seat" onclick="selectSeat('C1')">C1</button>
+            <button class="seat" onclick="selectSeat('C2')">C2</button>
+            <button class="seat" onclick="selectSeat('C3')">C3</button>
+            <button class="seat" onclick="selectSeat('C4')">C4</button>
+        </div>
+
+        <p class="legend">🟩 Selected Seat</p>
+    </section>
+
+    <section id="summary">
+        <h2>Booking Summary</h2>
+
+        <div class="summary-box">
+            <p>Movie: <span id="summaryMovie">-</span></p>
+            <p>Selected Seats: <span id="summarySeats">None</span></p>
+            <p>Number of Tickets: <span id="ticketCount">0</span></p>
+            <p class="total">Total Price: ₹<span id="totalPrice">0</span></p>
+
+            <button class="book-button" onclick="bookTickets()">
+                Book Tickets
+            </button>
+        </div>
+    </section>
+
+    <script src="script2.js"></script>
+</body>
+</html>

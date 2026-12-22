@@ -1,0 +1,60 @@
+<html>
+<head>
+    <title>Arithmatic Operations</title>
+    <script type="text/javascript">
+    var n1,n2,r;
+
+    function add()
+    {
+        n1=document.myform.n1.value;
+        n2=document.myform.n2.value;
+        n1=parseFloat(n1);
+        n2=parseFloat(n2);
+        r=n1+n2;
+        document.myform.result.value=r;
+    }
+    function sub()
+    {
+        n1=document.myform.n1.value;
+        n2=document.myform.n2.value;
+        n1=parseFloat(n1);
+        n2=parseFloat(n2);
+        r=n1-n2;
+        document.myform.result.value=r;
+    }
+    function mul()
+    {
+        n1=document.myform.n1.value;
+        n2=document.myform.n2.value;
+        n1=parseFloat(n1);
+        n2=parseFloat(n2);
+        r=n1*n2;
+        document.myform.result.value=r;
+    }
+    function div()
+    {
+        n1=document.myform.n1.value;
+        n2=document.myform.n2.value;
+        n1=parseFloat(n1);
+        n2=parseFloat(n2);
+        r=n1/n2;
+        document.myform.result.value=r;
+    }
+    </script>
+</head>
+<body>
+    <form name="myform">
+        <h1 align="centre">Prime Numbers</h1>
+        <hr color="black">
+        <center><u>Enter two numbers:</u><br><br>
+        Number 1: <input type="text" name="n1" value="" color="lavender"><br><br>
+        Number 2: <input type="text" name="n2" value="" colour="lavender"><br><br>
+        <input type="button" value="Add" onclick="add()" color="parrot green">
+        <input type="button" value="Subtract" onclick="sub()" color="parrot green"> 
+        <input type="button" value="Multiply" onclick="mul()" color="parrot green">
+        <input type="button" value="Divide" onclick="div()" color="parrot green"><br><br>
+        Result: <input type="text" name="result" value="" color="magenta"><br><br>
+    </center>
+    </form>
+</body>
+</html>

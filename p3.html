@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Dialog</title>
+</head>
+<body>
+  <p>Click the button to see a confirmation dialog box:</p>
+  <button type="button" onclick="getconfirmation()">Click here</button>
+  <p id="output"></p>
+
+  <script>
+    function getconfirmation() {
+      const result = confirm("Are you sure you want to proceed?");
+      const out = document.getElementById("output");
+      out.textContent = result
+        ? "User wants to proceed!"
+        : "User does not want to proceed!";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>KLE Tech</h1>
+    <h2>Computer Science</h2>
+    <p>School of Computer Science</p>
+    <p>Web Technology Laboratory </p>
+    <button onclick="highlightPage()">Try it</button>
+<script>
+    function highlightPage()
+    {
+        let paragraphs=document.getElementsByTagName("p");
+        for(let i=0;i<paragraphs.length;i++)
+        {
+            paragraphs[i].style.backgroundColor="pink";
+            paragraphs[i].style.color="Lavender";
+        }
+        let headings = document.getElementsByTagName("h1");
+        headings[0].style.backgroundColor="indigo";
+        headings[0].style.color="gold";
+    }
+</script>
+</body>
+</html>

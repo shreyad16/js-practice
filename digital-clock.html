@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f6f7f5;
+      color: #14211d;
+    }
+    .box {
+      text-align: center;
+      background: #fff;
+      border: 1px solid #d7deda;
+      border-radius: 14px;
+      padding: 28px 36px;
+    }
+    #clock { font-size: 44px; font-weight: 700; display: block; }
+    #date { margin-top: 8px; color: #52635d; display: block; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <time id="clock">--:--:--</time>
+    <span id="date">Loading date...</span>
+  </div>
+
+  <script>
+    const clock = document.getElementById("clock");
+    const dateDisplay = document.getElementById("date");
+
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = new Intl.DateTimeFormat(undefined, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(now);
+      clock.dateTime = now.toISOString();
+      dateDisplay.textContent = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "full"
+      }).format(now);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

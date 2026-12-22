@@ -1,0 +1,43 @@
+<html>
+<head>
+    <title>Prime Numbers</title>
+    <script type="text/javascript">
+    var n1;
+
+    function primeNo()
+    {
+        n1=document.myform.n1.value;
+        n1=parseInt(n1);
+        var flag=0;
+        for(var i=2;i<=n1/2;i++)
+        {
+            if(n1%i==0)
+            {
+                flag=1;
+                break;
+            }
+        }
+        if(flag==0)
+        {
+            document.myform.result.value=n1+" is a prime number.";
+        }
+        else
+        {
+            document.myform.result.value=n1+" is not a prime number.";
+        }
+    }
+    
+    </script>
+</head>
+<body>
+    <form name="myform">
+        <h1 align="centre">Prime Numbers</h1>
+        <hr color="black">
+        <center><u>Enter a number:</u><br><br>
+        Number 1: <input type="text" name="n1" value="" color="lavender"><br><br>
+        <input type="button" value="Check Prime" onclick="primeNo()" color="parrot green"><br><br>
+        Result: <input type="text" name="result" value="" color="magenta"><br><br>
+    </center>
+    </form>
+</body> 
+</html>
