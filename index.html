@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Lab Index — Shreya S Deshpande</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --ink: #14211d;
+      --muted: #52635d;
+      --line: #d7deda;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+    .topbar {
+      padding-bottom: 20px; border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .search {
+      flex: 1 1 240px; padding: 10px 14px; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--surface); font-size: 14px; color: var(--ink);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .item {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-decoration: none; color: inherit; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .title { font-size: 15px; font-weight: 700; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+    }
+    .desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
+    .foot { font-size: 12px; color: var(--accent); font-weight: 600; }
+    .empty { display: none; padding: 28px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">Web Technology Lab Archive</div>
+      <h1>JavaScript Experiments</h1>
+      <div class="meta">Shreya S Deshpande • USN 01FE25BCI069 • Roll 204 • CSE (AI), Div B</div>
+    </div>
+
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search programs or filenames..." />
+      <div class="filters" id="filters">
+        <button class="btn active" data-cat="all">All</button>
+        <button class="btn" data-cat="core">Basics &amp; Math</button>
+        <button class="btn" data-cat="dom">DOM &amp; UI</button>
+        <button class="btn" data-cat="apps">Mini Apps</button>
+      </div>
+    </div>
+
+    <div class="list" id="list">
+      <a class="item" data-cat="core" href="p1(intro).html">
+        <div class="top"><span class="title">Lab 1: Intro</span><span class="tag">Basics &amp; Math</span></div>
+        <p class="desc">console.log and document.write lab starter.</p>
+        <span class="foot">p1(intro).html →</span>
+      </a>
+      <a class="item" data-cat="core" href="p2.html">
+        <div class="top"><span class="title">Lab 3: Variables &amp; Prompts</span><span class="tag">Basics &amp; Math</span></div>
+        <p class="desc">let declarations, console output, prompt, and alert.</p>
+        <span class="foot">p2.html →</span>
+      </a>
+      <a class="item" data-cat="dom" href="p3.html">
+        <div class="top"><span class="title">Confirm Dialog</span><span class="tag">DOM &amp; UI</span></div>
+        <p class="desc">Button-triggered confirmation check.</p>
+        <span class="foot">p3.html →</span>
+      </a>
+      <a class="item" data-cat="dom" href="p4(arithmatic%20operations).html">
+        <div class="top"><span class="title">Arithmetic Operations (v1)</span><span class="tag">DOM &amp; UI</span></div>
+        <p class="desc">Add, subtract, multiply, and divide using getElementById.</p>
+        <span class="foot">p4(arithmatic operations).html →</span>
+      </a>
+      <a class="item" data-cat="dom" href="p4.2(arithmatic%20operations).html">
+        <div class="top"><span class="title">Arithmetic Operations (v2)</span><span class="tag">DOM &amp; UI</span></div>
+        <p class="desc">Floating-point form calculator variant.</p>
+        <span class="foot">p4.2(arithmatic operations).html →</span>
+      </a>
+      <a class="item" data-cat="core" href="p5(prime%20nos).html">
+        <div class="top"><span class="title">Prime Number Checker</span><span class="tag">Basics &amp; Math</span></div>
+        <p class="desc">Loop-based primality test in a form.</p>
+        <span class="foot">p5(prime nos).html →</span>
+      </a>
+      <a class="item" data-cat="core" href="gcd.html">
+        <div class="top"><span class="title">GCD / Number Check</span><span class="tag">Basics &amp; Math</span></div>
+        <p class="desc">Number-checking form file from the lab folder.</p>
+        <span class="foot">gcd.html →</span>
+      </a>
+      <a class="item" data-cat="dom" href="digital-clock.html">
+        <div class="top"><span class="title">Digital Clock</span><span class="tag">DOM &amp; UI</span></div>
+        <p class="desc">Intl.DateTimeFormat clock with setInterval.</p>
+        <span class="foot">digital-clock.html →</span>
+      </a>
+      <a class="item" data-cat="apps" href="movie-booking.html">
+        <div class="top"><span class="title">Movie Ticket Booking</span><span class="tag">Mini Apps</span></div>
+        <p class="desc">Movie selection, seat grid, and booking summary UI.</p>
+        <span class="foot">movie-booking.html →</span>
+      </a>
+      <a class="item" data-cat="core" href="intro.js">
+        <div class="top"><span class="title">Intro Script</span><span class="tag">Basics &amp; Math</span></div>
+        <p class="desc">Standalone console log script.</p>
+        <span class="foot">intro.js →</span>
+      </a>
+    </div>
+    <div class="empty" id="empty">No matching programs found.</div>
+  </div>
+
+  <script>
+    const search = document.getElementById("search");
+    const filters = document.getElementById("filters");
+    const items = [...document.querySelectorAll(".item")];
+    const empty = document.getElementById("empty");
+    let activeCat = "all";
+
+    function applyFilter() {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const el of items) {
+        const matchCat = activeCat === "all" || el.dataset.cat === activeCat;
+        const matchText = el.textContent.toLowerCase().includes(q) || el.getAttribute("href").toLowerCase().includes(q);
+        const show = matchCat && matchText;
+        el.style.display = show ? "flex" : "none";
+        if (show) visible++;
+      }
+      empty.style.display = visible === 0 ? "block" : "none";
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn");
+      if (!btn) return;
+      filters.querySelectorAll(".btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      applyFilter();
+    });
+
+    search.addEventListener("input", applyFilter);
+  </script>
+</body>
+</html>
